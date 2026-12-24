@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScholarSathi - India's trusted scholarship finder. Discover government and private scholarships, check your eligibility, and get step-by-step document guidance.">
+  <title>ScholarSathi - Indian Scholarship Finder | Your Education Deserves Every Opportunity</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Top Alert / Announcement Bar -->
+  <aside class="top-announcement-bar" style="background: linear-gradient(90deg, #0f3460, #1d4ed8); color: #ffffff; padding: 6px 16px; font-size: var(--text-xs); text-align: center;">
+    <div class="container flex items-center justify-center gap-2">
+      <span class="badge badge-warning" style="font-size: 10px; padding: 1px 6px;">LATEST UPDATE</span>
+      <span>NSP 2026-27 OTR Registration is now mandatory. Ensure your Bank Account has active <strong>Aadhaar NPCI DBT seeding</strong>.</span>
+      <a href="documents.html" style="color: #93c5fd; text-decoration: underline; margin-left: 6px; font-weight: 600;">Check Guide &rarr;</a>
+    </div>
+  </aside>
+
+  <!-- Site Header & Sticky Navbar -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo" aria-label="ScholarSathi Home">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Scholar<span>Sathi</span></span>
+            <span class="brand-tagline">Indian Scholarship Finder</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="scholarships.html" class="nav-link">Find Scholarships</a></li>
+          <li><a href="eligibility.html" class="nav-link">Eligibility Checker</a></li>
+          <li><a href="documents.html" class="nav-link">Document Guide</a></li>
+          <li>
+            <a href="dashboard.html" class="nav-link">
+              Dashboard
+              <span id="navBookmarkCount" class="badge badge-warning" style="display:none; font-size:10px; padding: 1px 6px;">0</span>
+            </a>
+          </li>
+          <li><a href="admin.html" class="nav-link">Admin Portal</a></li>
+        </ul>
+
+        <!-- Right Side Header Actions -->
+        <div class="nav-actions">
+          <div id="headerAuthContainer" class="flex items-center gap-2">
+            <!-- Populated dynamically by js/main.js -->
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+          </div>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Scholar<span>Sathi</span></span>
+      </div>
+      <button id="mobileDrawerClose" class="btn-icon-only" aria-label="Close Navigation Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link active">Home</a>
+      <a href="scholarships.html" class="mobile-nav-link">Find Scholarships</a>
+      <a href="eligibility.html" class="mobile-nav-link">Eligibility Checker</a>
+      <a href="documents.html" class="mobile-nav-link">Document Guide & Checklist</a>
+      <a href="dashboard.html" class="mobile-nav-link">Student Dashboard</a>
+      <a href="admin.html" class="mobile-nav-link">Admin Dashboard</a>
+    </div>
+
+    <div id="mobileAuthContainer" style="margin-top: auto;">
+      <!-- Populated dynamically by js/main.js -->
+    </div>
+  </aside>
+
+  <!-- Main Homepage Content -->
+  <main class="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="section section-blue" style="padding-top: var(--space-12); padding-bottom: var(--space-16); position: relative; overflow: hidden;">
+      <div class="container" style="position: relative; z-index: 2;">
+        
+        <div class="section-header" style="max-width: 860px; margin-bottom: var(--space-8);">
+          <div class="section-subtitle">🇮🇳 India's Unified Scholarship Portal</div>
+          <h1 style="font-size: clamp(2rem, 4vw + 1rem, 3.25rem); font-weight: 800; color: var(--color-primary-900); line-height: 1.15; margin-bottom: var(--space-4);">
+            Your Education Deserves Every Opportunity.
+          </h1>
+          <p class="section-desc" style="max-width: 720px; margin: 0 auto; font-size: var(--text-lg); color: var(--color-gray-600);">
+            Discover 500+ central, state, and CSR scholarships. Check your eligibility in 60 seconds and prepare verified documents without middlemen.
+          </p>
+        </div>
+
+        <!-- HERO SEARCH BAR -->
+        <div class="hero-search-wrapper">
+          <form class="hero-search-form" action="scholarships.html" method="GET">
+            <!-- Search Query Input -->
+            <div class="search-input-group" style="flex: 2;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" name="q" placeholder="Search by course (e.g. B.Tech, MBBS, 12th) or scheme name..." aria-label="Search scholarships">
+            </div>
+
+            <!-- State Filter Select -->
+            <div class="search-input-group" style="flex: 1.2;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <select name="state" id="heroStateSelect" aria-label="Select State">
+                <option value="">All India / Pan-India</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Bihar">Bihar</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Delhi (NCT)">Delhi (NCT)</option>
+              </select>
+            </div>
+
+            <!-- Category Filter Select -->
+            <div class="search-input-group" style="flex: 1.2;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              </svg>
+              <select name="category" aria-label="Select Category">
+                <option value="all">All Categories</option>
+                <option value="General">General / Open</option>
+                <option value="OBC">OBC</option>
+                <option value="SC">SC (Scheduled Caste)</option>
+                <option value="ST">ST (Scheduled Tribe)</option>
+                <option value="EWS">EWS</option>
+                <option value="Minority">Minority</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-lg" style="flex-shrink: 0;">
+              Find Schemes
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Action CTA Pill Group -->
+        <div class="flex items-center justify-center gap-4 flex-wrap" style="margin-top: var(--space-6);">
+          <span style="font-size: var(--text-xs); color: var(--color-gray-500); font-weight: 600;">QUICK LINKS:</span>
+          <a href="eligibility.html" class="badge badge-primary" style="padding: 6px 12px; font-size: var(--text-xs); font-weight: 600;">Check My Eligibility &rarr;</a>
+          <a href="scholarships.html?category=Minority" class="badge badge-neutral" style="padding: 6px 12px; font-size: var(--text-xs);">Minority Schemes</a>
+          <a href="scholarships.html?q=Pragati" class="badge badge-warning" style="padding: 6px 12px; font-size: var(--text-xs);">AICTE Pragati for Girls</a>
+          <a href="documents.html" class="badge badge-neutral" style="padding: 6px 12px; font-size: var(--text-xs);">Document Checklist</a>
+        </div>
+
+        <!-- KEY STATS COUNTERS BANNER -->
+        <div class="stats-grid" style="margin-top: var(--space-12); margin-bottom: 0;">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">500+</div>
+              <div class="stat-label">Active Govt & CSR Schemes</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">₹120+ Cr</div>
+              <div class="stat-label">Estimated Annual Aid Value</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">2.5 Lakh+</div>
+              <div class="stat-label">Students Guided Nationwide</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">100% Free</div>
+              <div class="stat-label">Direct Official Application</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCHOLARSHIP CATEGORIES -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Explore By Stream & Stage</div>
+          <h2 class="section-title">Scholarship Categories</h2>
+          <p class="section-desc">From school education to doctorates, find schemes tailored to your educational milestones.</p>
+        </div>
+
+        <div class="grid grid-cols-1" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6);">
+          
+          <!-- Category Card 1 -->
+          <a href="scholarships.html?category=all" class="category-card" style="background:var(--color-white); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); display:flex; flex-direction:column; transition: all var(--transition-normal); text-decoration:none;">
+            <div style="width:48px; height:48px; border-radius:var(--radius-lg); background:var(--color-primary-100); color:var(--color-primary-600); display:flex; align-items:center; justify-content:center; margin-bottom:var(--space-4);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; color:var(--color-gray-900); margin-bottom:4px;">Undergraduate & Degrees</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600); margin-bottom:var(--space-3);">B.Tech, MBBS, B.Sc, B.Com, BA, BBA, Law, and allied graduation courses.</p>
+            <span style="font-size:var(--text-xs); font-weight:700; color:var(--color-primary-600); margin-top:auto;">120+ Schemes Available &rarr;</span>
+          </a>
+
+          <!-- Category Card 2 -->
+          <a href="scholarships.html?q=Girls" class="category-card" style="background:var(--color-white); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); display:flex; flex-direction:column; transition: all var(--transition-normal); text-decoration:none;">
+            <div style="width:48px; height:48px; border-radius:var(--radius-lg); background:#fee2e2; color:#dc2626; display:flex; align-items:center; justify-content:center; margin-bottom:var(--space-4);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; color:var(--color-gray-900); margin-bottom:4px;">Girls Special Schemes</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600); margin-bottom:var(--space-3);">AICTE Pragati, Begum Hazrat Mahal, Kotak Kanya, and state female child aid.</p>
+            <span style="font-size:var(--text-xs); font-weight:700; color:var(--color-primary-600); margin-top:auto;">45+ Schemes Available &rarr;</span>
+          </a>
+
+          <!-- Category Card 3 -->
+          <a href="scholarships.html?category=SC" class="category-card" style="background:var(--color-white); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); display:flex; flex-direction:column; transition: all var(--transition-normal); text-decoration:none;">
+            <div style="width:48px; height:48px; border-radius:var(--radius-lg); background:#d1fae5; color:#059669; display:flex; align-items:center; justify-content:center; margin-bottom:var(--space-4);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; color:var(--color-gray-900); margin-bottom:4px;">SC / ST / OBC Welfare</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600); margin-bottom:var(--space-3);">Post-Matric central & state assistance covering 100% tuition and maintenance.</p>
+            <span style="font-size:var(--text-xs); font-weight:700; color:var(--color-primary-600); margin-top:auto;">150+ Schemes Available &rarr;</span>
+          </a>
+
+          <!-- Category Card 4 -->
+          <a href="scholarships.html?category=Minority" class="category-card" style="background:var(--color-white); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); display:flex; flex-direction:column; transition: all var(--transition-normal); text-decoration:none;">
+            <div style="width:48px; height:48px; border-radius:var(--radius-lg); background:#ede9fe; color:#7c3aed; display:flex; align-items:center; justify-content:center; margin-bottom:var(--space-4);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; color:var(--color-gray-900); margin-bottom:4px;">Minority Scholarships</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600); margin-bottom:var(--space-3);">Financial grants for Muslim, Christian, Sikh, Buddhist, Jain, and Parsi students.</p>
+            <span style="font-size:var(--text-xs); font-weight:700; color:var(--color-primary-600); margin-top:auto;">35+ Schemes Available &rarr;</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR & FEATURED SCHOLARSHIPS -->
+    <section class="section section-blue">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Verified Top Grants</div>
+          <h2 class="section-title">Popular Scholarships of 2026-27</h2>
+          <p class="section-desc">High-value, currently accepting applications with upcoming deadlines.</p>
+        </div>
+
+        <!-- Dynamic Featured Cards Grid -->
+        <div id="homePopularGrid" class="grid grid-cols-1" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-8);">
+          <!-- Cards populated via homepage script below -->
+        </div>
+
+        <div style="text-align: center;">
+          <a href="scholarships.html" class="btn btn-primary btn-lg">
+            View All 500+ Scholarships
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Simple 4-Step Process</div>
+          <h2 class="section-title">How ScholarSathi Works</h2>
+          <p class="section-desc">Navigating Indian scholarship portals has never been easier or more transparent.</p>
+        </div>
+
+        <div class="grid grid-cols-1" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6);">
+          
+          <div class="step-card" style="background:var(--color-gray-50); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); text-align:center;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--color-primary-600); color:white; font-size:var(--text-lg); font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-4);">1</div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-2);">Enter Your Details</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600);">Share your state, course, marks percentage, category, and family annual income.</p>
+          </div>
+
+          <div class="step-card" style="background:var(--color-gray-50); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); text-align:center;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--color-primary-600); color:white; font-size:var(--text-lg); font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-4);">2</div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-2);">Instant AI Matching</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600);">Our algorithm cross-checks 500+ government gazettes & CSR guidelines for your match score.</p>
+          </div>
+
+          <div class="step-card" style="background:var(--color-gray-50); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); text-align:center;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--color-primary-600); color:white; font-size:var(--text-lg); font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-4);">3</div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-2);">Prepare Documents</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600);">Use our document guide to obtain valid income, domicile, and Aadhaar NPCI seeding in time.</p>
+          </div>
+
+          <div class="step-card" style="background:var(--color-gray-50); border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); text-align:center;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--color-primary-600); color:white; font-size:var(--text-lg); font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-4);">4</div>
+            <h3 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-2);">Official Portal Apply</h3>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-600);">Direct 1-click verified redirect to official portals (NSP, MahaDBT, UP Scholarship) with 0 fees.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENT CHECKLIST PROMO SECTION -->
+    <section class="section section-blue">
+      <div class="container">
+        <div style="background: linear-gradient(135deg, var(--color-primary-900) 0%, var(--color-primary-800) 100%); border-radius: var(--radius-2xl); padding: var(--space-10) var(--space-8); color: white; display: flex; flex-direction: column; gap: var(--space-6); align-items: center; text-align: center;">
+          <span class="badge badge-warning" style="font-size: 11px;">DON'T GET REJECTED</span>
+          <h2 style="color: white; font-size: var(--text-3xl); max-width: 680px; margin: 0;">80% of Scholarship Applications Fail Due to Document Mismatches</h2>
+          <p style="color: var(--color-gray-300); max-width: 600px; font-size: var(--text-base); margin: 0;">
+            Check issuing authorities, validity periods, and common pitfalls for Income, Caste, and Domicile certificates before applying.
+          </p>
+          <div class="flex items-center gap-3 flex-wrap justify-center">
+            <a href="documents.html" class="btn btn-accent btn-lg">Open Document Guide & Checklist</a>
+            <a href="eligibility.html" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.4);">Check My Eligibility</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST UPDATES & DEADLINES SECTION -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Real-time Information</div>
+          <h2 class="section-title">Latest Updates & Deadlines</h2>
+          <p class="section-desc">Stay informed about government portal notices, portal reopenings, and timeline extensions.</p>
+        </div>
+
+        <div class="grid grid-cols-1" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4);">
+          
+          <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-lg); padding:var(--space-4); border-left:4px solid var(--color-accent-amber);">
+            <div class="flex items-center justify-between" style="margin-bottom:6px;">
+              <span class="badge badge-warning">Closing Soon</span>
+              <span style="font-size:var(--text-xs); color:var(--color-gray-500);">30 Nov 2026</span>
+            </div>
+            <h4 style="font-size:var(--text-base); font-weight:700; margin-bottom:4px;">AICTE Pragati & Saksham</h4>
+            <p style="font-size:var(--text-xs); color:var(--color-gray-600);">Online application window for girls and PwD engineering students closes soon on NSP.</p>
+            <a href="scholarships.html?q=Pragati" style="font-size:var(--text-xs); font-weight:600; color:var(--color-primary-600); margin-top:8px; display:inline-block;">View Scheme Details &rarr;</a>
+          </div>
+
+          <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-lg); padding:var(--space-4); border-left:4px solid var(--color-primary-600);">
+            <div class="flex items-center justify-between" style="margin-bottom:6px;">
+              <span class="badge badge-primary">Portal Notice</span>
+              <span style="font-size:var(--text-xs); color:var(--color-gray-500);">18 Nov 2026</span>
+            </div>
+            <h4 style="font-size:var(--text-base); font-weight:700; margin-bottom:4px;">NSP OTR Registration</h4>
+            <p style="font-size:var(--text-xs); color:var(--color-gray-600);">Generate your 14-digit OTR (One Time Registration) via the NSP app before submitting fresh forms.</p>
+            <a href="documents.html" style="font-size:var(--text-xs); font-weight:600; color:var(--color-primary-600); margin-top:8px; display:inline-block;">Read Instructions &rarr;</a>
+          </div>
+
+          <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-lg); padding:var(--space-4); border-left:4px solid var(--color-accent-green);">
+            <div class="flex items-center justify-between" style="margin-bottom:6px;">
+              <span class="badge badge-success">State Scheme</span>
+              <span style="font-size:var(--text-xs); color:var(--color-gray-500);">15 Dec 2026</span>
+            </div>
+            <h4 style="font-size:var(--text-base); font-weight:700; margin-bottom:4px;">UP Dashmottar Scholarship</h4>
+            <p style="font-size:var(--text-xs); color:var(--color-gray-600);">Intermediate and graduation students can submit application prints to their colleges.</p>
+            <a href="scholarships.html?state=Uttar+Pradesh" style="font-size:var(--text-xs); font-weight:600; color:var(--color-primary-600); margin-top:8px; display:inline-block;">View UP Schemes &rarr;</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS / STUDENT REVIEWS -->
+    <section class="section section-blue">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Real Impact</div>
+          <h2 class="section-title">Student Success Stories</h2>
+          <p class="section-desc">See how students from across India secured their higher education funding with ScholarSathi.</p>
+        </div>
+
+        <div class="grid grid-cols-1" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6);">
+          
+          <div style="background:white; border-radius:var(--radius-xl); padding:var(--space-6); border:1px solid var(--color-gray-200); box-shadow:var(--shadow-sm);">
+            <div class="flex items-center gap-1" style="color:#f59e0b; margin-bottom:var(--space-3);">
+              ★★★★★
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-700); font-style:italic; margin-bottom:var(--space-4); line-height:1.6;">
+              "ScholarSathi made finding my eligible scheme effortless. Their document checklist saved me from rejection during the district verification stage. Every rupee was credited smoothly via DBT!"
+            </p>
+            <div class="flex items-center gap-3">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--color-primary-100); color:var(--color-primary-700); font-weight:700; display:flex; align-items:center; justify-content:center;">PS</div>
+              <div>
+                <div style="font-weight:700; font-size:var(--text-sm); color:var(--color-gray-900);">Pooja Sharma</div>
+                <div style="font-size:var(--text-xs); color:var(--color-gray-500);">B.Tech CSE | AICTE Pragati Beneficiary (₹50,000)</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white; border-radius:var(--radius-xl); padding:var(--space-6); border:1px solid var(--color-gray-200); box-shadow:var(--shadow-sm);">
+            <div class="flex items-center gap-1" style="color:#f59e0b; margin-bottom:var(--space-3);">
+              ★★★★★
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-700); font-style:italic; margin-bottom:var(--space-4); line-height:1.6;">
+              "I was confused about which portal to use. ScholarSathi's eligibility checker pointed me right to the MahaDBT scheme. Their step-by-step guidance on Tahsildar income certificates is super clear."
+            </p>
+            <div class="flex items-center gap-3">
+              <div style="width:40px; height:40px; border-radius:50%; background:#d1fae5; color:#059669; font-weight:700; display:flex; align-items:center; justify-content:center;">RP</div>
+              <div>
+                <div style="font-weight:700; font-size:var(--text-sm); color:var(--color-gray-900);">Rohan Patil</div>
+                <div style="font-size:var(--text-xs); color:var(--color-gray-500);">B.Sc Agri, Pune | MahaDBT 50% Fee Reimbursement</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:white; border-radius:var(--radius-xl); padding:var(--space-6); border:1px solid var(--color-gray-200); box-shadow:var(--shadow-sm);">
+            <div class="flex items-center gap-1" style="color:#f59e0b; margin-bottom:var(--space-3);">
+              ★★★★★
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--color-gray-700); font-style:italic; margin-bottom:var(--space-4); line-height:1.6;">
+              "Being the first in my family to attend medical college, getting ₹20,000 yearly aid helped cover my textbooks and hostel charges. ScholarSathi is genuinely a student's true companion."
+            </p>
+            <div class="flex items-center gap-3">
+              <div style="width:40px; height:40px; border-radius:50%; background:#ede9fe; color:#7c3aed; font-weight:700; display:flex; align-items:center; justify-content:center;">MA</div>
+              <div>
+                <div style="font-weight:700; font-size:var(--text-sm); color:var(--color-gray-900);">Mohd. Arshad</div>
+                <div style="font-size:var(--text-xs); color:var(--color-gray-500);">MBBS, Patna Medical College | PM-USP Scholar</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- REUSABLE DETAILS MODAL -->
+  <div id="scholarshipDetailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-labelledby="modalDetailTitle">
+      <div class="modal-header">
+        <h3 id="modalDetailTitle" class="modal-title">Scheme Specifications</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div id="scholarshipDetailBody" class="modal-body">
+        <!-- Injected dynamically by js/scholarships.js -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+        <button id="modalOfficialApplyBtn" class="btn btn-primary btn-sm">Proceed to Official Apply &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL APPLY CONFIRMATION MODAL -->
+  <div id="applyConfirmationModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 520px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Official Portal Redirect</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--color-primary-50); color: var(--color-primary-600); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+          <h4 id="applyPortalSchemeName" style="font-size: var(--text-lg); font-weight: 700; color: var(--color-gray-900); margin-bottom: 6px;">Official Scheme</h4>
+          <p style="font-size: var(--text-sm); color: var(--color-gray-600);">You are now proceeding to the authorized Government / Trust application portal.</p>
+        </div>
+
+        <div style="background: var(--color-gray-50); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); padding: 12px; font-size: var(--text-xs); color: var(--color-gray-700); line-height: 1.5; margin-bottom: 16px;">
+          <div style="font-weight: 700; color: var(--color-gray-900); margin-bottom: 4px;">Student Advisory:</div>
+          <ul style="list-style-type: disc; padding-left: 16px;">
+            <li>Government scholarships never charge any application fees.</li>
+            <li>Ensure your Bank Account has active Aadhaar NPCI seeding before applying.</li>
+            <li>Keep digital scans under 200KB ready in PDF / JPG format.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+        <a id="confirmRedirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Proceed to Official Portal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <!-- Disclaimer banner -->
+      <div class="disclaimer-box">
+        <strong>Government Portal Disclaimer:</strong> ScholarSathi is an independent informational scholarship directory and student guidance portal. We do not charge students any fees, nor do we directly disburse financial aid. All scholarship applications are processed strictly through official government platforms (such as the National Scholarship Portal - scholarships.gov.in and authorized state DBT portals).
+      </div>
+
+      <div class="footer-top">
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <div class="brand-logo" style="margin-bottom: 8px;">
+            <div class="brand-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="brand-name" style="color:white;">Scholar<span>Sathi</span></span>
+          </div>
+          <p class="footer-brand-desc">
+            Empowering Indian students with verified scholarship intelligence, automated eligibility checks, and document readiness tools.
+          </p>
+          <div style="font-size: var(--text-xs); color: var(--color-gray-400);">
+            Helpline Support: <strong>support@scholarsathi.in</strong><br>
+            Toll-Free National Helpline: <strong>1800-111-955</strong> (NSP Desk)
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home Page</a></li>
+            <li><a href="scholarships.html" class="footer-link">All Scholarships</a></li>
+            <li><a href="eligibility.html" class="footer-link">Eligibility Wizard</a></li>
+            <li><a href="documents.html" class="footer-link">Document Guide</a></li>
+            <li><a href="dashboard.html" class="footer-link">Student Dashboard</a></li>
+            <li><a href="admin.html" class="footer-link">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Major Official Portals -->
+        <div>
+          <h4 class="footer-col-title">Official Portals</h4>
+          <ul class="footer-links">
+            <li><a href="https://scholarships.gov.in/" target="_blank" rel="noopener" class="footer-link">National Scholarship Portal (NSP)</a></li>
+            <li><a href="https://scholarship.up.gov.in/" target="_blank" rel="noopener" class="footer-link">UP Scholarship (Dashmottar)</a></li>
+            <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener" class="footer-link">MahaDBT Maharashtra</a></li>
+            <li><a href="https://oasis.gov.in/" target="_blank" rel="noopener" class="footer-link">Oasis West Bengal</a></li>
+            <li><a href="https://ekalyan.cgg.gov.in/" target="_blank" rel="noopener" class="footer-link">e-Kalyan Jharkhand</a></li>
+            <li><a href="https://aicte-india.org/" target="_blank" rel="noopener" class="footer-link">AICTE Pragati Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Document Guides -->
+        <div>
+          <h4 class="footer-col-title">Document Help</h4>
+          <ul class="footer-links">
+            <li><a href="documents.html#doc-income" class="footer-link">Income Certificate Guide</a></li>
+            <li><a href="documents.html#doc-caste" class="footer-link">Caste & EWS Certificates</a></li>
+            <li><a href="documents.html#doc-domicile" class="footer-link">Domicile / Niwas Certificate</a></li>
+            <li><a href="documents.html#doc-aadhaar-npci" class="footer-link">Aadhaar NPCI DBT Seeding</a></li>
+            <li><a href="documents.html#doc-pwd" class="footer-link">UDID Disability Card Guide</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 ScholarSathi. Built for Indian Students with ❤️. All rights reserved.
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="javascript:void(0)" onclick="showToast('Privacy Policy', 'ScholarSathi respects student privacy. No personal data is stored on external servers.', 'info')" style="color:var(--color-gray-400);">Privacy Policy</a>
+          <span>•</span>
+          <a href="javascript:void(0)" onclick="showToast('Terms', 'ScholarSathi is 100% free for educational non-commercial use.', 'info')" style="color:var(--color-gray-400);">Terms of Service</a>
+          <span>•</span>
+          <a href="admin.html" style="color:var(--color-primary-300);">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/eligibility-engine.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scholarships.js"></script>
+
+  <!-- Homepage specific card loader -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('homePopularGrid');
+      if (!container) return;
+
+      const schemes = storage.getScholarships().slice(0, 6);
+      const bookmarks = storage.getBookmarks();
+
+      container.innerHTML = schemes.map(sch => {
+        const isBookmarked = bookmarks.includes(sch.id);
+        return `
+          <div class="scholarship-card animate-fade-in" data-id="${sch.id}">
+            <div class="card-top">
+              <div class="card-provider-info">
+                <span class="badge badge-primary">${sch.type}</span>
+                <span class="card-provider-name">${sch.state}</span>
+              </div>
+              <button class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" 
+                      onclick="handleBookmarkToggle('${sch.id}')" 
+                      title="Bookmark">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+              </button>
+            </div>
+
+            <h3 class="card-title">
+              <a href="javascript:void(0)" onclick="openDetailsModal('${sch.id}')">${sch.name}</a>
+            </h3>
+
+            <div class="card-tags">
+              <span class="badge badge-neutral">${sch.category}</span>
+              <span class="badge badge-purple">${sch.educationLevelShort || 'Degree'}</span>
+              ${sch.gender === 'Female' ? '<span class="badge badge-warning">Girls Special</span>' : ''}
+            </div>
+
+            <div class="card-details-box">
+              <div>
+                <div class="detail-item-title">Amount</div>
+                <div class="detail-item-value">${sch.amount}</div>
+              </div>
+              <div>
+                <div class="detail-item-title">Closing Date</div>
+                <div class="detail-item-value deadline">${sch.lastDateFormatted}</div>
+              </div>
+            </div>
+
+            <div class="card-eligibility-preview">
+              ${sch.description.substring(0, 100)}...
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm" onclick="openDetailsModal('${sch.id}')">View Details</button>
+              <button class="btn btn-primary btn-sm" onclick="openApplyConfirmationModal('${sch.id}')">Official Apply</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

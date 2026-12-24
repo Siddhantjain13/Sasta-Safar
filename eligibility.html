@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your scholarship eligibility with ScholarSathi's multi-step matching engine. Enter your academic, income, and category criteria for instant results.">
+  <title>Student Eligibility Checker | ScholarSathi</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo" aria-label="ScholarSathi Home">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Scholar<span>Sathi</span></span>
+            <span class="brand-tagline">Indian Scholarship Finder</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scholarships.html" class="nav-link">Find Scholarships</a></li>
+          <li><a href="eligibility.html" class="nav-link active">Eligibility Checker</a></li>
+          <li><a href="documents.html" class="nav-link">Document Guide</a></li>
+          <li>
+            <a href="dashboard.html" class="nav-link">
+              Dashboard
+              <span id="navBookmarkCount" class="badge badge-warning" style="display:none; font-size:10px; padding: 1px 6px;">0</span>
+            </a>
+          </li>
+          <li><a href="admin.html" class="nav-link">Admin Portal</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div id="headerAuthContainer" class="flex items-center gap-2">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+          </div>
+
+          <button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Scholar<span>Sathi</span></span>
+      </div>
+      <button id="mobileDrawerClose" class="btn-icon-only" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="scholarships.html" class="mobile-nav-link">Find Scholarships</a>
+      <a href="eligibility.html" class="mobile-nav-link active">Eligibility Checker</a>
+      <a href="documents.html" class="mobile-nav-link">Document Guide & Checklist</a>
+      <a href="dashboard.html" class="mobile-nav-link">Student Dashboard</a>
+      <a href="admin.html" class="mobile-nav-link">Admin Dashboard</a>
+    </div>
+    <div id="mobileAuthContainer" style="margin-top: auto;"></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+    <div class="container" style="max-width: 820px;">
+      
+      <!-- Top Title -->
+      <div class="section-header" style="margin-bottom: var(--space-8);">
+        <div class="section-subtitle">AI Matching Engine</div>
+        <h1 class="section-title" style="font-size: var(--text-3xl);">Scholarship Eligibility Checker</h1>
+        <p class="section-desc">
+          Fill in your details across 3 simple steps. Our algorithm evaluates income, reservation category, marks, and state domicile to deliver 100% matched schemes.
+        </p>
+      </div>
+
+      <!-- MULTI-STEP WIZARD CONTAINER -->
+      <div id="eligibilityWizardContainer" class="animate-fade-in" style="background: white; border-radius: var(--radius-2xl); border: 1px solid var(--color-gray-200); padding: var(--space-8); box-shadow: var(--shadow-lg);">
+        
+        <!-- Step Progress Header -->
+        <div class="wizard-progress">
+          <div id="wizardProgressLine" class="wizard-progress-bar" style="width: 0%;"></div>
+          
+          <div class="wizard-step active" data-step-index="1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Personal & Domicile</div>
+          </div>
+
+          <div class="wizard-step" data-step-index="2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Academic Profile</div>
+          </div>
+
+          <div class="wizard-step" data-step-index="3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Social & Economic</div>
+          </div>
+        </div>
+
+        <form id="eligibilityForm" novalidate>
+          
+          <!-- STEP 1: Personal & Domicile Details -->
+          <div id="stepPane1" class="wizard-step-pane">
+            <h3 style="font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-1); color: var(--color-gray-900);">Step 1: Personal & Domicile Details</h3>
+            <p style="font-size: var(--text-sm); color: var(--color-gray-500); margin-bottom: var(--space-6);">State domicile determines your qualification for state welfare aid and home-state quota.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="eligName">Student Full Name <span class="required">*</span></label>
+              <input type="text" id="eligName" class="form-input" placeholder="e.g. Aman Verma" required>
+              <div class="form-error">Please enter your name.</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4);">
+              <div class="form-group">
+                <label class="form-label" for="eligGender">Gender <span class="required">*</span></label>
+                <select id="eligGender" class="form-select" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Transgender">Transgender / Other</option>
+                </select>
+                <div class="form-error">Please select your gender.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eligState">Domicile State <span class="required">*</span></label>
+                <select id="eligState" class="form-select" required>
+                  <option value="">Select Your State</option>
+                </select>
+                <div class="form-error">Please select your domicile state.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="eligDistrict">Home District <span class="required">*</span></label>
+              <input type="text" id="eligDistrict" class="form-input" placeholder="e.g. Lucknow, Pune, Patna, Jaipur..." required>
+              <div class="form-error">Please enter your home district.</div>
+            </div>
+
+            <!-- Domicile & Disability Checkboxes -->
+            <div style="background: var(--color-gray-50); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); padding: var(--space-4); margin-top: var(--space-4);">
+              <label class="filter-option" style="margin-bottom: 8px;">
+                <input type="checkbox" id="eligDomicile" checked>
+                <span><strong>I possess a valid State Domicile Certificate (Niwas Praman Patra)</strong></span>
+              </label>
+              
+              <label class="filter-option">
+                <input type="checkbox" id="eligDisability">
+                <span><strong>Specially-Abled (PwD) with 40%+ Disability (UDID Card Holder)</strong></span>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: var(--space-8);">
+              <button type="button" id="stepNextBtn1" class="btn btn-primary btn-lg">
+                Continue to Academic Info &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Academic Profile -->
+          <div id="stepPane2" class="wizard-step-pane" style="display: none;">
+            <h3 style="font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-1); color: var(--color-gray-900);">Step 2: Academic Profile</h3>
+            <p style="font-size: var(--text-sm); color: var(--color-gray-500); margin-bottom: var(--space-6);">Education stage and previous examination percentage determine merit thresholds.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="eligClass">Current Education Level / Stage <span class="required">*</span></label>
+              <select id="eligClass" class="form-select" required>
+                <option value="">Select Current Class / Education Level</option>
+                <option value="Secondary (Class 9 & 10)">Secondary School (Class 9 & 10)</option>
+                <option value="Higher Secondary (Class 11 & 12)">Higher Secondary (Class 11 & 12)</option>
+                <option value="Diploma / Polytechnic">Diploma / Polytechnic</option>
+                <option value="Undergraduate (General - BA/B.Sc/B.Com)">Undergraduate General (BA / B.Sc / B.Com)</option>
+                <option value="Undergraduate (Professional - B.Tech/MBBS/BBA/Law)">Undergraduate Professional (B.Tech / MBBS / BBA / Law)</option>
+                <option value="Postgraduate (General & Professional)">Postgraduate (MA / M.Sc / M.Tech / MBA)</option>
+                <option value="Ph.D. / Research / Post-Doctoral">Ph.D. / Research Fellowship</option>
+              </select>
+              <div class="form-error">Please select your education stage.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="eligCourse">Course / Branch / Specialization <span class="required">*</span></label>
+              <input type="text" id="eligCourse" class="form-input" placeholder="e.g. B.Tech Computer Science, MBBS, B.Com Honours..." required>
+              <div class="form-error">Please mention your course or subject.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="eligMarks">Previous Academic Year Percentage / Marks (%) <span class="required">*</span></label>
+              <input type="number" id="eligMarks" class="form-input" placeholder="e.g. 82.5" min="35" max="100" step="0.1" required>
+              <div class="form-helper">Enter percentage scored in Class 10/12 Board or previous semester.</div>
+              <div class="form-error">Please enter a valid percentage between 35% and 100%.</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: var(--space-8);">
+              <button type="button" id="stepPrevBtn2" class="btn btn-secondary btn-lg">&larr; Back</button>
+              <button type="button" id="stepNextBtn2" class="btn btn-primary btn-lg">Continue to Economic Criteria &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Social & Economic Background -->
+          <div id="stepPane3" class="wizard-step-pane" style="display: none;">
+            <h3 style="font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-1); color: var(--color-gray-900);">Step 3: Social & Economic Criteria</h3>
+            <p style="font-size: var(--text-sm); color: var(--color-gray-500); margin-bottom: var(--space-6);">Financial ceilings and social categories decide reservation welfare quotas.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="eligCategory">Social / Reservation Category <span class="required">*</span></label>
+              <select id="eligCategory" class="form-select" required>
+                <option value="">Select Category</option>
+                <option value="General / Open">General / Open Merit</option>
+                <option value="OBC (Other Backward Classes)">OBC (Other Backward Classes - Non-Creamy)</option>
+                <option value="SC (Scheduled Caste)">SC (Scheduled Caste)</option>
+                <option value="ST (Scheduled Tribe)">ST (Scheduled Tribe)</option>
+                <option value="EWS (Economically Weaker Section)">EWS (Economically Weaker Section)</option>
+                <option value="Minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)">Religious Minority Community</option>
+              </select>
+              <div class="form-error">Please select your category.</div>
+            </div>
+
+            <!-- Annual Family Income Range & Number Input -->
+            <div class="form-group">
+              <div class="flex items-center justify-between" style="margin-bottom: 6px;">
+                <label class="form-label" for="eligIncome" style="margin-bottom: 0;">Gross Annual Family Income (INR) <span class="required">*</span></label>
+                <span id="incomeDisplayBadge" class="badge badge-primary">₹2.50 Lakhs / year</span>
+              </div>
+              
+              <input type="range" id="eligIncomeRange" min="50000" max="1500000" step="25000" value="250000" style="width: 100%; height: 8px; accent-color: var(--color-primary-600); cursor: pointer; margin-bottom: 8px;">
+
+              <div class="search-input-group">
+                <span style="font-weight: 700; color: var(--color-gray-500);">₹</span>
+                <input type="number" id="eligIncome" class="form-input" value="250000" min="0" max="5000000" step="10000" placeholder="e.g. 250000" required>
+              </div>
+              <div class="form-helper">As stated on your official Tehsildar / SDO Income Certificate.</div>
+              <div class="form-error">Please enter valid family income.</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: var(--space-8);">
+              <button type="button" id="stepPrevBtn3" class="btn btn-secondary btn-lg">&larr; Back</button>
+              <button type="submit" id="submitEligibilityBtn" class="btn btn-accent btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Find Matching Scholarships
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- RESULTS SECTION (Initially Hidden, shown upon submission) -->
+      <div id="eligibilityResultsContainer" style="display: none; margin-top: var(--space-8);">
+        
+        <div style="background: white; border-radius: var(--radius-xl); border: 1px solid var(--color-gray-200); padding: var(--space-6); margin-bottom: var(--space-6); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div style="font-size: var(--text-xs); color: var(--color-gray-500); font-weight: 700; text-transform: uppercase;">MATCH REPORT FOR</div>
+            <h2 id="resultsStudentName" style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-gray-900);">Student</h2>
+            <p style="font-size: var(--text-sm); color: var(--color-gray-600);">Profile saved. Your student dashboard has been updated automatically.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="matchCountBadge" class="badge badge-success" style="font-size: var(--text-sm); padding: 6px 14px;">5 Eligible Schemes</span>
+            <button onclick="restartEligibilityWizard()" class="btn btn-secondary btn-sm">Edit Criteria</button>
+          </div>
+        </div>
+
+        <!-- Matched Cards Dynamic List -->
+        <div id="matchedCardsList">
+          <!-- Injected via js/eligibility.js -->
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- REUSABLE DETAILS MODAL -->
+  <div id="scholarshipDetailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-labelledby="modalDetailTitle">
+      <div class="modal-header">
+        <h3 id="modalDetailTitle" class="modal-title">Scheme Specifications</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div id="scholarshipDetailBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+        <button id="modalOfficialApplyBtn" class="btn btn-primary btn-sm">Proceed to Official Apply &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL APPLY CONFIRMATION MODAL -->
+  <div id="applyConfirmationModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 520px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Official Portal Redirect</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--color-primary-50); color: var(--color-primary-600); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+          <h4 id="applyPortalSchemeName" style="font-size: var(--text-lg); font-weight: 700; color: var(--color-gray-900); margin-bottom: 6px;">Official Scheme</h4>
+          <p style="font-size: var(--text-sm); color: var(--color-gray-600);">Proceeding to official government portal with zero intermediary charges.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+        <a id="confirmRedirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Proceed to Official Portal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 ScholarSathi. Built for Indian Students with ❤️.</div>
+        <div>Toll-free National Scholarship Helpline: <strong>1800-111-955</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/eligibility-engine.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scholarships.js"></script>
+  <script src="js/eligibility.js"></script>
+</body>
+</html>

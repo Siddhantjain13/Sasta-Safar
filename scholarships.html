@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and filter verified Indian scholarships by state, category, education stage, and income ceiling.">
+  <title>Scholarship Directory & Search | ScholarSathi</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo" aria-label="ScholarSathi Home">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Scholar<span>Sathi</span></span>
+            <span class="brand-tagline">Indian Scholarship Finder</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scholarships.html" class="nav-link active">Find Scholarships</a></li>
+          <li><a href="eligibility.html" class="nav-link">Eligibility Checker</a></li>
+          <li><a href="documents.html" class="nav-link">Document Guide</a></li>
+          <li>
+            <a href="dashboard.html" class="nav-link">
+              Dashboard
+              <span id="navBookmarkCount" class="badge badge-warning" style="display:none; font-size:10px; padding: 1px 6px;">0</span>
+            </a>
+          </li>
+          <li><a href="admin.html" class="nav-link">Admin Portal</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div id="headerAuthContainer" class="flex items-center gap-2">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+          </div>
+
+          <button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Scholar<span>Sathi</span></span>
+      </div>
+      <button id="mobileDrawerClose" class="btn-icon-only" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="scholarships.html" class="mobile-nav-link active">Find Scholarships</a>
+      <a href="eligibility.html" class="mobile-nav-link">Eligibility Checker</a>
+      <a href="documents.html" class="mobile-nav-link">Document Guide & Checklist</a>
+      <a href="dashboard.html" class="mobile-nav-link">Student Dashboard</a>
+      <a href="admin.html" class="mobile-nav-link">Admin Dashboard</a>
+    </div>
+    <div id="mobileAuthContainer" style="margin-top: auto;"></div>
+  </aside>
+
+  <!-- Main Directory Section -->
+  <main class="main-content" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+    <div class="container">
+      
+      <!-- Top Title Bar -->
+      <div style="margin-bottom: var(--space-6);">
+        <nav aria-label="Breadcrumb" style="font-size: var(--text-xs); color: var(--color-gray-500); margin-bottom: 8px;">
+          <a href="index.html" style="color: inherit;">Home</a> &gt; 
+          <span style="color: var(--color-gray-800); font-weight: 600;">Scholarship Directory</span>
+        </nav>
+        <h1 style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-gray-900);">
+          Explore All Indian Scholarships
+        </h1>
+        <p style="color: var(--color-gray-600); font-size: var(--text-base); margin-top: 4px;">
+          Filter through government (Central & State) and private CSR scholarship opportunities for school, college, and university students.
+        </p>
+      </div>
+
+      <!-- Main Directory Layout: Sidebar + Grid -->
+      <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-8);" class="scholarship-page-grid">
+        
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar-wrapper">
+          <div class="filter-card">
+            <div class="filter-header">
+              <span class="filter-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                Filter Schemes
+              </span>
+              <button id="resetFiltersBtn" class="btn btn-secondary btn-sm" style="padding: 4px 8px; font-size: 11px;">Clear All</button>
+            </div>
+
+            <!-- State Filter -->
+            <div class="filter-group">
+              <label class="filter-group-title" for="filterState">State / Region</label>
+              <select id="filterState" class="form-select" style="font-size: var(--text-xs);">
+                <option value="">All States / Pan-India</option>
+              </select>
+            </div>
+
+            <!-- Category Radio Group -->
+            <div class="filter-group">
+              <div class="filter-group-title">Beneficiary Category</div>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="all" checked>
+                <span>All Categories</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="General">
+                <span>General / Open</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="OBC">
+                <span>OBC (Other Backward Classes)</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="SC">
+                <span>SC (Scheduled Caste)</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="ST">
+                <span>ST (Scheduled Tribe)</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="EWS">
+                <span>EWS (Economically Weaker)</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterCategory" value="Minority">
+                <span>Religious Minorities</span>
+              </label>
+            </div>
+
+            <!-- Funding Type Checkbox Group -->
+            <div class="filter-group">
+              <div class="filter-group-title">Funding Agency</div>
+              <label class="filter-option">
+                <input type="checkbox" name="filterType" value="Central Government">
+                <span>Central Govt (NSP / MoE)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="filterType" value="State Government">
+                <span>State Govt (DBT Portals)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="filterType" value="Private / CSR">
+                <span>Corporate CSR / Trusts</span>
+              </label>
+            </div>
+
+            <!-- Education Level Checkbox Group -->
+            <div class="filter-group">
+              <div class="filter-group-title">Education Stage</div>
+              <label class="filter-option">
+                <input type="checkbox" name="filterEdu" value="Undergraduate">
+                <span>Undergraduate (BA/B.Sc/B.Tech)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="filterEdu" value="Secondary">
+                <span>School (Class 9 to 12)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="filterEdu" value="Postgraduate">
+                <span>Postgraduate (MA/M.Sc/MBA)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="filterEdu" value="Diploma">
+                <span>Diploma / Polytechnic</span>
+              </label>
+            </div>
+
+            <!-- Income Limit -->
+            <div class="filter-group">
+              <div class="filter-group-title">Max Family Income</div>
+              <label class="filter-option">
+                <input type="radio" name="filterIncome" value="all" checked>
+                <span>Any Income / Merit</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterIncome" value="250000">
+                <span>Below ₹2.5 Lakh / year</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterIncome" value="450000">
+                <span>Below ₹4.5 Lakh / year</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="filterIncome" value="800000">
+                <span>Below ₹8.0 Lakh / year</span>
+              </label>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Right Side: Listing & Search -->
+        <section class="listing-main-content">
+          
+          <!-- Search & Sort Controls Bar -->
+          <div style="background: white; border-radius: var(--radius-xl); border: 1px solid var(--color-gray-200); padding: var(--space-4); margin-bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3);">
+            
+            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+              <!-- Search Input -->
+              <div class="search-input-group" style="flex: 2;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="scholarshipSearchInput" placeholder="Search by scheme name, provider, course (e.g. Pragati, UP, B.Tech)..." aria-label="Search directory">
+              </div>
+
+              <!-- Sort Dropdown -->
+              <div class="search-input-group" style="flex: 1; max-width: 240px;">
+                <select id="scholarshipSort" aria-label="Sort scholarships by">
+                  <option value="deadline">Sort: Upcoming Deadline</option>
+                  <option value="amount-high">Sort: Highest Amount</option>
+                  <option value="name-asc">Sort: Scheme Name (A-Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Active Filter Pills & Results Count -->
+            <div class="flex items-center justify-between flex-wrap gap-2" style="padding-top: 4px;">
+              <div id="resultsCount" style="font-weight: 700; font-size: var(--text-sm); color: var(--color-gray-800);">
+                Loading scholarships...
+              </div>
+              <div id="activeFilterPills" class="active-filters-bar" style="margin-bottom: 0;">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Cards Grid -->
+          <div id="scholarshipCardsGrid" class="grid grid-cols-1" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-6);">
+            <!-- Dynamic cards injected via js/scholarships.js -->
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- REUSABLE DETAILS MODAL -->
+  <div id="scholarshipDetailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-labelledby="modalDetailTitle">
+      <div class="modal-header">
+        <h3 id="modalDetailTitle" class="modal-title">Scheme Specifications</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div id="scholarshipDetailBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+        <button id="modalOfficialApplyBtn" class="btn btn-primary btn-sm">Proceed to Official Apply &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL APPLY CONFIRMATION MODAL -->
+  <div id="applyConfirmationModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 520px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Official Portal Redirect</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--color-primary-50); color: var(--color-primary-600); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+          <h4 id="applyPortalSchemeName" style="font-size: var(--text-lg); font-weight: 700; color: var(--color-gray-900); margin-bottom: 6px;">Official Scheme</h4>
+          <p style="font-size: var(--text-sm); color: var(--color-gray-600);">You are now proceeding to the authorized Government / Trust application portal.</p>
+        </div>
+
+        <div style="background: var(--color-gray-50); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); padding: 12px; font-size: var(--text-xs); color: var(--color-gray-700); line-height: 1.5; margin-bottom: 16px;">
+          <div style="font-weight: 700; color: var(--color-gray-900); margin-bottom: 4px;">Important Instructions:</div>
+          <ul style="list-style-type: disc; padding-left: 16px;">
+            <li>Government scholarships never charge any fee.</li>
+            <li>Ensure your Aadhaar is mapped to your active single-holder bank account.</li>
+            <li>Upload documents in PDF format under 200KB.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+        <a id="confirmRedirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Proceed to Official Portal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>Government Portal Disclaimer:</strong> ScholarSathi is an independent informational scholarship directory and student guidance portal. Applications are submitted directly to authorized official portals.
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 ScholarSathi. Built for Indian Students with ❤️.</div>
+        <div>Toll-free National Scholarship Helpline: <strong>1800-111-955</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/eligibility-engine.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scholarships.js"></script>
+
+  <!-- Responsive grid style tweak for desktop -->
+  <style>
+    @media (min-width: 992px) {
+      .scholarship-page-grid {
+        grid-template-columns: 280px 1fr !important;
+      }
+    }
+  </style>
+</body>
+</html>

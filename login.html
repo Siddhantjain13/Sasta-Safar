@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your ScholarSathi student account to access matched scholarships, saved schemes, and application tracking.">
+  <title>Student Login | ScholarSathi</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body style="background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);">
+
+  <!-- Header Minimal -->
+  <header class="site-header" style="background: rgba(255,255,255,0.9);">
+    <div class="container">
+      <nav class="navbar" style="justify-content: space-between;">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Scholar<span>Sathi</span></span>
+            <span class="brand-tagline">Indian Scholarship Finder</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <span style="font-size: var(--text-xs); color: var(--color-gray-600); display: none;" class="desktop-text">New to ScholarSathi?</span>
+          <a href="register.html" class="btn btn-outline btn-sm">Create Free Account</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Login Main Content Area -->
+  <main class="main-content flex items-center justify-center" style="padding: var(--space-12) var(--space-4);">
+    <div style="width: 100%; max-width: 460px;">
+      
+      <!-- Architectural Transparency Alert -->
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-lg); padding: 12px 16px; margin-bottom: var(--space-6); font-size: var(--text-xs); color: #1e40af; line-height: 1.5;">
+        <strong>Frontend Demonstration Mode:</strong> Authentication is simulated via browser localStorage session management. Backend API client layer is fully pre-wired for Node.js / Express REST API endpoints.
+      </div>
+
+      <div style="background: white; border-radius: var(--radius-2xl); border: 1px solid var(--color-gray-200); padding: var(--space-8); box-shadow: var(--shadow-xl);">
+        
+        <div style="text-align: center; margin-bottom: var(--space-6);">
+          <h1 style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-gray-900);">Student Sign In</h1>
+          <p style="font-size: var(--text-sm); color: var(--color-gray-500); margin-top: 4px;">Access your matched schemes & saved applications</p>
+        </div>
+
+        <!-- Quick Demo Fill Action Buttons -->
+        <div style="margin-bottom: var(--space-5); display: flex; gap: 8px;">
+          <button type="button" id="demoFillLoginBtn" class="btn btn-secondary btn-sm" style="flex: 1; border: 1px dashed var(--color-primary-300); font-size: var(--text-xs);">
+            ⚡ Student Demo
+          </button>
+          <button type="button" id="demoFillAdminBtn" class="btn btn-secondary btn-sm" style="flex: 1; border: 1px dashed var(--color-primary-300); font-size: var(--text-xs);">
+            🛡️ Admin Demo
+          </button>
+        </div>
+
+        <form id="studentLoginForm">
+          
+          <div class="form-group">
+            <label class="form-label" for="loginIdentifier">Email Address or Mobile Number <span class="required">*</span></label>
+            <div class="search-input-group">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <input type="text" id="loginIdentifier" placeholder="aman.verma@example.in or 9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="flex items-center justify-between" style="margin-bottom: 6px;">
+              <label class="form-label" for="loginPassword" style="margin-bottom: 0;">Password <span class="required">*</span></label>
+              <a href="javascript:void(0)" onclick="openModal('forgotPasswordModal')" style="font-size: var(--text-xs); color: var(--color-primary-600); font-weight: 600;">Forgot Password?</a>
+            </div>
+            
+            <div class="search-input-group">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input type="password" id="loginPassword" placeholder="••••••••" required>
+              <button type="button" class="password-toggle-btn" data-target="loginPassword" style="color: var(--color-gray-400); padding: 4px;" aria-label="Toggle password view">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between" style="margin-bottom: var(--space-6); font-size: var(--text-sm);">
+            <label class="filter-option" style="margin-bottom: 0;">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Keep me signed in</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-bottom: var(--space-4);">
+            Sign In to Dashboard &rarr;
+          </button>
+
+        </form>
+
+        <div style="text-align: center; font-size: var(--text-sm); color: var(--color-gray-600); padding-top: var(--space-4); border-top: 1px solid var(--color-gray-100);">
+          Don't have a student profile? <a href="register.html" style="font-weight: 700; color: var(--color-primary-600);">Register Free</a>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-6);">
+        <a href="index.html" style="font-size: var(--text-xs); color: var(--color-gray-500); display: inline-flex; align-items: center; gap: 4px;">
+          &larr; Back to ScholarSathi Homepage
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgotPasswordModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 440px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Password Recovery</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--text-sm); color: var(--color-gray-600); margin-bottom: 16px;">
+          Enter your registered email address or mobile number. In production mode, an OTP will be dispatched via SMS / Email.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="resetIdentifier">Registered Email / Mobile</label>
+          <input type="text" id="resetIdentifier" class="form-input" placeholder="e.g. aman.verma@example.in">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="handleMockPasswordReset()">Send Reset OTP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    function handleMockPasswordReset() {
+      const id = document.getElementById('resetIdentifier')?.value.trim();
+      if (!id) {
+        showToast("Input Required", "Please enter your registered email or mobile.", "warning");
+        return;
+      }
+      closeModal('forgotPasswordModal');
+      showToast("OTP Sent (Demo)", "A password reset link / OTP has been simulated for " + id, "success");
+    }
+  </script>
+</body>
+</html>

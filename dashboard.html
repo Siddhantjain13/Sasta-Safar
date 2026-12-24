@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScholarSathi Student Dashboard - Track matched scholarships, saved bookmarks, and document checklist in real-time.">
+  <title>Student Dashboard | ScholarSathi</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background-color: #f8fafc;">
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo" aria-label="ScholarSathi Home">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Scholar<span>Sathi</span></span>
+            <span class="brand-tagline">Student Portal</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scholarships.html" class="nav-link">Find Scholarships</a></li>
+          <li><a href="eligibility.html" class="nav-link">Eligibility Checker</a></li>
+          <li><a href="documents.html" class="nav-link">Document Guide</a></li>
+          <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+          <li><a href="admin.html" class="nav-link">Admin Portal</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button onclick="handleLogout()" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+
+          <button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Scholar<span>Sathi</span></span>
+      </div>
+      <button id="mobileDrawerClose" class="btn-icon-only">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="scholarships.html" class="mobile-nav-link">Find Scholarships</a>
+      <a href="eligibility.html" class="mobile-nav-link">Eligibility Checker</a>
+      <a href="documents.html" class="mobile-nav-link">Document Guide</a>
+      <a href="dashboard.html" class="mobile-nav-link active">Student Dashboard</a>
+      <a href="admin.html" class="mobile-nav-link">Admin Dashboard</a>
+    </div>
+  </aside>
+
+  <!-- DASHBOARD SHELL LAYOUT -->
+  <div class="dashboard-layout">
+    
+    <!-- Left Sidebar -->
+    <aside class="dashboard-sidebar">
+      
+      <!-- User Info Card -->
+      <div class="dashboard-user-card">
+        <div id="dashAvatar" class="dashboard-avatar">A</div>
+        <div>
+          <div id="dashStudentName" class="dashboard-user-name">Aman Verma</div>
+          <div id="dashStudentCourse" class="dashboard-user-sub">B.Tech CSE | 82.5%</div>
+        </div>
+      </div>
+
+      <!-- Quick Criteria Overview -->
+      <div style="padding: 16px; border-bottom: 1px solid var(--color-gray-200); font-size: var(--text-xs); color: var(--color-gray-600); line-height: 1.6;">
+        <div>State: <strong id="dashStudentState" style="color: var(--color-gray-900);">Uttar Pradesh</strong></div>
+        <div>Category: <strong id="dashStudentCat" style="color: var(--color-gray-900);">OBC</strong></div>
+        <div>Family Income: <strong id="dashStudentIncome" style="color: var(--color-gray-900);">₹2.20 Lakh / yr</strong></div>
+        <button class="btn btn-secondary btn-sm btn-block" onclick="openEditProfileModal()" style="margin-top: 10px;">
+          Edit Profile Criteria
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="dashboard-nav-list" aria-label="Dashboard views">
+        <div class="dashboard-nav-item active" data-tab="matched">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Matching Schemes
+          <span id="statMatchedCount" class="badge badge-success">0</span>
+        </div>
+
+        <div class="dashboard-nav-item" data-tab="saved">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Saved Scholarships
+          <span id="statSavedCount" class="badge badge-primary">0</span>
+        </div>
+
+        <div class="dashboard-nav-item" data-tab="applications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          Application Tracker
+          <span id="statActiveApps" class="badge badge-warning">2</span>
+        </div>
+
+        <div class="dashboard-nav-item" data-tab="documents">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Document Locker
+        </div>
+      </nav>
+
+      <div style="padding: 16px; margin-top: auto; border-top: 1px solid var(--color-gray-200); font-size: 11px; color: var(--color-gray-400);">
+        NSP OTR ID: <strong>OTR-2026-98124</strong><br>
+        Direct Benefit Transfer (DBT): <span style="color:var(--color-accent-green); font-weight:700;">Active</span>
+      </div>
+
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="dashboard-main">
+      
+      <!-- Mobile Horizontal Navigation Tabs -->
+      <div class="dashboard-mobile-tabs">
+        <button class="mobile-tab-btn active" data-tab="matched">Matching Schemes</button>
+        <button class="mobile-tab-btn" data-tab="saved">Saved Bookmarks</button>
+        <button class="mobile-tab-btn" data-tab="applications">Tracker</button>
+        <button class="mobile-tab-btn" data-tab="documents">Document Locker</button>
+      </div>
+
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div>
+          <h1 class="dashboard-title">Student Dashboard</h1>
+          <p class="dashboard-subtitle">Personalized scholarship matches, saved bookmarks, and document readiness.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="eligibility.html" class="btn btn-secondary btn-sm">Update Eligibility Criteria</a>
+          <a href="scholarships.html" class="btn btn-primary btn-sm">Search All 500+</a>
+        </div>
+      </div>
+
+      <!-- FEATURE 5: DEADLINE REMINDERS ALERT CONTAINER -->
+      <div id="dashDeadlineAlertsContainer" style="margin-bottom: var(--space-6);"></div>
+
+      <!-- TOP 4 STATS CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="statMatchedCardVal" class="stat-value">5</div>
+            <div class="stat-label">Eligible Matches</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="statSavedCardVal" class="stat-value">3</div>
+            <div class="stat-label">Saved Schemes</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="statPotentialAid" class="stat-value">₹1,12,000</div>
+            <div class="stat-label">Potential Aid Pool</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">2 Active</div>
+            <div class="stat-label">Govt Applications</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANE 1: Matched Scholarships -->
+      <div id="tabPane-matched" class="dashboard-tab-pane">
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-4);">
+          <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--color-gray-900);">Scholarships Matching Your Profile</h2>
+          <span class="badge badge-success">Tailored for your criteria</span>
+        </div>
+        
+        <div id="dashMatchedList">
+          <!-- Populated by js/dashboard.js -->
+        </div>
+      </div>
+
+      <!-- TAB PANE 2: Saved Scholarships -->
+      <div id="tabPane-saved" class="dashboard-tab-pane" style="display: none;">
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-4);">
+          <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--color-gray-900);">Your Saved Scholarships</h2>
+          <span id="dashSavedCountBadge" class="badge badge-primary">3 Saved</span>
+        </div>
+
+        <div id="dashSavedList">
+          <!-- Populated by js/dashboard.js -->
+        </div>
+      </div>
+
+      <!-- TAB PANE 3: Application Tracker -->
+      <div id="tabPane-applications" class="dashboard-tab-pane" style="display: none;">
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-4);">
+          <div>
+            <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--color-gray-900);">Active Application Tracking</h2>
+            <p style="font-size: var(--text-xs); color: var(--color-gray-500);">Live status synchronized with state & national scholarship portals.</p>
+          </div>
+          <span class="badge badge-warning">2 In-Progress</span>
+        </div>
+
+        <div id="dashApplicationList">
+          <!-- Populated by js/dashboard.js -->
+        </div>
+      </div>
+
+      <!-- TAB PANE 4: Document Locker & Checklist -->
+      <div id="tabPane-documents" class="dashboard-tab-pane" style="display: none;">
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-4);">
+          <div>
+            <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--color-gray-900);">My Document Readiness Checklist</h2>
+            <p style="font-size: var(--text-xs); color: var(--color-gray-500);">Check items off as you obtain them to avoid portal submission rejections.</p>
+          </div>
+          <a href="documents.html" class="btn btn-primary btn-sm">Full Document Guide &rarr;</a>
+        </div>
+
+        <!-- Progress bar and count badge container -->
+        <div id="dashDocProgressWrapper" style="background: white; border: 1px solid var(--color-gray-200); border-radius: var(--radius-xl); padding: 16px; margin-bottom: 20px;"></div>
+
+        <div id="dashDocChecklistContainer">
+          <!-- Populated by js/dashboard.js -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div id="editProfileModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 580px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Student Profile Criteria</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="editProfileName">Student Full Name</label>
+            <input type="text" id="editProfileName" class="form-input" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="editProfileCourse">Course / Stream</label>
+              <input type="text" id="editProfileCourse" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editProfileMarks">Previous Marks (%)</label>
+              <input type="number" id="editProfileMarks" class="form-input" min="35" max="100" step="0.1" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="editProfileState">Domicile State</label>
+              <select id="editProfileState" class="form-select">
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Bihar">Bihar</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Delhi (NCT)">Delhi (NCT)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editProfileCategory">Social Category</label>
+              <select id="editProfileCategory" class="form-select">
+                <option value="General / Open">General / Open</option>
+                <option value="OBC (Other Backward Classes)">OBC</option>
+                <option value="SC (Scheduled Caste)">SC</option>
+                <option value="ST (Scheduled Tribe)">ST</option>
+                <option value="EWS (Economically Weaker Section)">EWS</option>
+                <option value="Minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)">Minority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editProfileIncome">Annual Family Income (INR)</label>
+            <input type="number" id="editProfileIncome" class="form-input" step="10000" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save & Update Matches</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REUSABLE DETAILS MODAL -->
+  <div id="scholarshipDetailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-labelledby="modalDetailTitle">
+      <div class="modal-header">
+        <h3 id="modalDetailTitle" class="modal-title">Scheme Specifications</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div id="scholarshipDetailBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+        <button id="modalOfficialApplyBtn" class="btn btn-primary btn-sm">Proceed to Official Apply &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL APPLY CONFIRMATION MODAL -->
+  <div id="applyConfirmationModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 520px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Official Portal Redirect</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <h4 id="applyPortalSchemeName" style="font-size: var(--text-lg); font-weight: 700; color: var(--color-gray-900); margin-bottom: 6px;">Official Scheme</h4>
+          <p style="font-size: var(--text-sm); color: var(--color-gray-600);">Proceeding to official government portal with zero intermediary charges.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+        <a id="confirmRedirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Proceed to Official Portal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/eligibility-engine.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scholarships.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

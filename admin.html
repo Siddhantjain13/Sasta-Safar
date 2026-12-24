@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScholarSathi Admin Portal - Manage, add, edit, and update scholarship schemes across central and state categories.">
+  <title>Admin Dashboard | ScholarSathi</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background-color: #f8fafc;">
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo" aria-label="ScholarSathi Home">
+          <div class="brand-icon" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Scholar<span>Sathi</span></span>
+            <span class="brand-tagline">Administrator Panel</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scholarships.html" class="nav-link">Find Scholarships</a></li>
+          <li><a href="eligibility.html" class="nav-link">Eligibility Checker</a></li>
+          <li><a href="documents.html" class="nav-link">Document Guide</a></li>
+          <li><a href="dashboard.html" class="nav-link">Student View</a></li>
+          <li><a href="admin.html" class="nav-link active">Admin Portal</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <span class="badge badge-warning" style="font-size: 11px;">Admin Mode</span>
+          <button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <span class="brand-name">Scholar<span>Admin</span></span>
+      </div>
+      <button id="mobileDrawerClose" class="btn-icon-only">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="scholarships.html" class="mobile-nav-link">Scholarships Directory</a>
+      <a href="dashboard.html" class="mobile-nav-link">Student Dashboard</a>
+      <a href="admin.html" class="mobile-nav-link active">Admin Portal</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding: var(--space-8) 0 var(--space-16) 0;">
+    <div class="container">
+      
+      <!-- Architectural Status Callout -->
+      <div style="background: white; border: 1px solid var(--color-gray-200); border-radius: var(--radius-xl); padding: var(--space-4) var(--space-6); margin-bottom: var(--space-6); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow-sm);">
+        <div class="flex items-center gap-3">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background-color: var(--color-accent-green); display: inline-block;"></span>
+          <span style="font-size: var(--text-sm); font-weight: 600; color: var(--color-gray-800);">
+            API State: <span style="color: var(--color-primary-600);">Client Simulation Mode (LocalStorage)</span> — Drop-in Ready for Node.js REST API
+          </span>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="handleResetSeedData()">
+          ↺ Restore 20 Seed Schemes
+        </button>
+      </div>
+
+      <!-- Admin Top Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="adminStatTotal" class="stat-value">20</div>
+            <div class="stat-label">Total Schemes</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="adminStatCentral" class="stat-value">6</div>
+            <div class="stat-label">Central Govt Schemes</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="adminStatState" class="stat-value">8</div>
+            <div class="stat-label">State Govt Schemes</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="stat-content">
+            <div id="adminStatPrivate" class="stat-value">6</div>
+            <div class="stat-label">Private & CSR Schemes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOLARSHIPS MANAGEMENT TABLE CARD -->
+      <div class="table-card">
+        
+        <div class="table-header-bar">
+          <div>
+            <h2 style="font-size: var(--text-xl); font-weight: 800; color: var(--color-gray-900);">Scholarship Schemes Master</h2>
+            <p id="adminTableCount" style="font-size: var(--text-xs); color: var(--color-gray-500);">Showing 20 Schemes</p>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap">
+            <!-- Search in table -->
+            <div class="search-input-group" style="padding: 6px 12px; width: 220px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="adminTableSearch" placeholder="Search table..." style="font-size: 13px;">
+            </div>
+
+            <!-- Type Filter Dropdown -->
+            <select id="adminTableTypeFilter" class="form-select" style="font-size: 13px; padding: 6px 12px; width: auto;">
+              <option value="All">All Funding Types</option>
+              <option value="Central Government">Central Government</option>
+              <option value="State Government">State Government</option>
+              <option value="Private / CSR">Private / CSR</option>
+            </select>
+
+            <!-- Add New Button -->
+            <button class="btn btn-primary btn-sm" onclick="openAddScholarshipModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add New Scholarship
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Table -->
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="min-width: 240px;">Scheme Name & Ministry</th>
+                <th>Type & State</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Deadline & Status</th>
+                <th style="min-width: 140px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminScholarshipTableBody">
+              <!-- Rendered dynamically by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ADD / EDIT SCHOLARSHIP MODAL -->
+  <div id="scholarshipFormModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 680px;" role="dialog">
+      <div class="modal-header">
+        <h3 id="scholarshipFormModalTitle" class="modal-title">Add New Scholarship Scheme</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form id="scholarshipForm">
+        <input type="hidden" id="formSchId">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label" for="formSchName">Scholarship Scheme Name <span class="required">*</span></label>
+            <input type="text" id="formSchName" class="form-input" placeholder="e.g. AICTE Pragati Scholarship for Girls" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formSchProvider">Issuing Department / Ministry <span class="required">*</span></label>
+              <input type="text" id="formSchProvider" class="form-input" placeholder="e.g. Ministry of Education" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSchType">Funding Agency Type <span class="required">*</span></label>
+              <select id="formSchType" class="form-select" required>
+                <option value="Central Government">Central Government</option>
+                <option value="State Government">State Government</option>
+                <option value="Private / CSR">Private / CSR</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formSchState">Applicable State / Region <span class="required">*</span></label>
+              <input type="text" id="formSchState" class="form-input" placeholder="e.g. All India (National) or Uttar Pradesh" value="All India (National)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSchEdu">Education Level <span class="required">*</span></label>
+              <select id="formSchEdu" class="form-select" required>
+                <option value="Undergraduate (Professional - B.Tech/MBBS/BBA/Law)">Undergraduate Professional (B.Tech/MBBS)</option>
+                <option value="Undergraduate (General - BA/B.Sc/B.Com)">Undergraduate General (BA/B.Sc/B.Com)</option>
+                <option value="Higher Secondary (Class 11 & 12)">Higher Secondary (Class 11 & 12)</option>
+                <option value="Secondary (Class 9 & 10)">Secondary School (Class 9 & 10)</option>
+                <option value="Postgraduate (General & Professional)">Postgraduate</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formSchCategory">Target Category <span class="required">*</span></label>
+              <select id="formSchCategory" class="form-select" required>
+                <option value="All Categories">All Categories</option>
+                <option value="SC (Scheduled Caste)">SC (Scheduled Caste)</option>
+                <option value="ST (Scheduled Tribe)">ST (Scheduled Tribe)</option>
+                <option value="OBC (Other Backward Classes)">OBC</option>
+                <option value="EWS (Economically Weaker Section)">EWS</option>
+                <option value="Minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)">Minority</option>
+                <option value="Specially-Abled (PwD / 40%+ Disability)">Specially-Abled (PwD)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSchGender">Gender Eligibility</label>
+              <select id="formSchGender" class="form-select">
+                <option value="All">All Genders</option>
+                <option value="Female">Female Only (Girls Special)</option>
+                <option value="Male">Male</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formSchAmount">Display Amount <span class="required">*</span></label>
+              <input type="text" id="formSchAmount" class="form-input" placeholder="e.g. ₹50,000 / year" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSchAmountVal">Numeric Amount Value (INR) <span class="required">*</span></label>
+              <input type="number" id="formSchAmountVal" class="form-input" placeholder="50000" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formSchLastDate">Last Date to Apply <span class="required">*</span></label>
+              <input type="date" id="formSchLastDate" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSchMarks">Minimum Marks Percentage (%)</label>
+              <input type="number" id="formSchMarks" class="form-input" value="50" min="0" max="100">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formSchIncome">Family Income Ceiling (INR)</label>
+              <input type="number" id="formSchIncome" class="form-input" value="250000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSchIncomeText">Income Label</label>
+              <input type="text" id="formSchIncomeText" class="form-input" placeholder="e.g. Below ₹2.5 Lakh / year">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="formSchDesc">Scheme Description & Benefits <span class="required">*</span></label>
+            <textarea id="formSchDesc" class="form-textarea" rows="3" placeholder="Provide clear description of scheme goals and benefits..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="formSchUrl">Official Portal URL <span class="required">*</span></label>
+            <input type="url" id="formSchUrl" class="form-input" placeholder="https://scholarships.gov.in/" value="https://scholarships.gov.in/" required>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Scholarship Scheme</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="deleteConfirmModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width: 440px;" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Deletion</h3>
+        <button class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--text-sm); color: var(--color-gray-700); margin-bottom: 8px;">
+          Are you sure you want to delete this scholarship scheme?
+        </p>
+        <div id="deleteTargetName" style="font-weight: 700; color: var(--color-accent-red); font-size: var(--text-sm); background: #fee2e2; padding: 8px 12px; border-radius: var(--radius-md);"></div>
+        <p style="font-size: 11px; color: var(--color-gray-500); margin-top: 8px;">
+          (Note: You can restore default schemes at any time using 'Restore 20 Seed Schemes'.)
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger btn-sm">Yes, Delete Scheme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 ScholarSathi Admin Portal. Built for Indian Students with ❤️.</div>
+        <div>API Architecture: <strong>Node.js / Express REST Ready</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
